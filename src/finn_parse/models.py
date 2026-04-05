@@ -62,7 +62,7 @@ class AccountInfo(BaseModel):
 
 
 class StatementResult(BaseModel):
-    """Parsed bank/credit card statement."""
+    """Parsed bank statement."""
 
     account: AccountInfo
     statement_period: Period
@@ -71,3 +71,45 @@ class StatementResult(BaseModel):
     currency: str = "INR"
     transactions: list[Transaction]
     summary: StatementSummary
+
+
+class CreditCardTransaction(BaseModel):
+    date: str | None = None
+    serial_number: str | None = None
+    description: str
+    reward_points: int | None = None
+    intl_amount: str | None = None
+    amount: float
+    is_credit: bool
+
+
+class CreditCardInfo(BaseModel):
+    bank_name: str
+    card_number: str | None = None
+    card_type: str | None = None
+    holder_name: str | None = None
+
+
+class CreditCardSummary(BaseModel):
+    total_amount_due: float | None = None
+    minimum_amount_due: float | None = None
+    previous_balance: float | None = None
+    purchases_charges: float | None = None
+    cash_advances: float | None = None
+    payments_credits: float | None = None
+    credit_limit: float | None = None
+    available_credit: float | None = None
+    cash_limit: float | None = None
+    available_cash: float | None = None
+
+
+class CreditCardStatementResult(BaseModel):
+    """Parsed credit card statement."""
+
+    card: CreditCardInfo
+    statement_period: Period
+    statement_date: str | None = None
+    payment_due_date: str | None = None
+    currency: str = "INR"
+    transactions: list[CreditCardTransaction]
+    summary: CreditCardSummary
