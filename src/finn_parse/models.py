@@ -1,8 +1,28 @@
 from __future__ import annotations
 
+from enum import Enum
 from pathlib import Path
 
 from pydantic import BaseModel
+
+
+class Bank(str, Enum):
+    """Supported banks."""
+
+    ICICI = "icici"
+    IDFC = "idfc"
+    AXIS = "axis"
+
+    @property
+    def display_name(self) -> str:
+        return _DISPLAY_NAMES[self]
+
+
+_DISPLAY_NAMES: dict[Bank, str] = {
+    Bank.ICICI: "ICICI Bank",
+    Bank.IDFC: "IDFC FIRST Bank",
+    Bank.AXIS: "Axis Bank",
+}
 
 
 class ParseRequest(BaseModel):
@@ -52,7 +72,7 @@ class StatementSummary(BaseModel):
 
 
 class AccountInfo(BaseModel):
-    bank_name: str
+    bank_name: Bank
     account_number: str | None = None
     account_type: str | None = None
     holder_name: str | None = None
@@ -84,7 +104,7 @@ class CreditCardTransaction(BaseModel):
 
 
 class CreditCardInfo(BaseModel):
-    bank_name: str
+    bank_name: Bank
     card_number: str | None = None
     card_type: str | None = None
     holder_name: str | None = None

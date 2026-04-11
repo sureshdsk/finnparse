@@ -115,7 +115,7 @@ class TestICICICreditCardAmazonParse:
         cls.result = ICICICreditCardParser().parse(ocr)
 
     def test_card_info(self):
-        assert self.result.card.bank_name == "ICICI Bank"
+        assert self.result.card.bank_name == "icici"
         assert self.result.card.card_number == "4315XXXXXXXX9005"
         assert self.result.card.holder_name == "MR. SURESHKUMAR D"
 

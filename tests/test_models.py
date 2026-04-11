@@ -2,6 +2,7 @@
 
 from finn_parse.models import (
     AccountInfo,
+    Bank,
     OCRResult,
     PageResult,
     Period,
@@ -35,7 +36,7 @@ def test_transaction_full():
 
 def test_statement_result_serialization():
     result = StatementResult(
-        account=AccountInfo(bank_name="Test Bank"),
+        account=AccountInfo(bank_name=Bank.ICICI),
         statement_period=Period(from_date="2026-01-01", to_date="2026-01-31"),
         opening_balance=1000.0,
         closing_balance=900.0,
@@ -43,11 +44,11 @@ def test_statement_result_serialization():
         summary=StatementSummary(total_transactions=1, total_deposits=0, total_withdrawals=100.0),
     )
     data = result.model_dump()
-    assert data["account"]["bank_name"] == "Test Bank"
+    assert data["account"]["bank_name"] == "icici"
     assert len(data["transactions"]) == 1
 
     json_str = result.model_dump_json()
-    assert "Test Bank" in json_str
+    assert "icici" in json_str
 
 
 def test_ocr_result():

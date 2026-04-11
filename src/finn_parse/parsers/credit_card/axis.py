@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 
 from finn_parse.models import (
+    Bank,
     CreditCardInfo,
     CreditCardStatementResult,
     CreditCardSummary,
@@ -37,7 +38,7 @@ def _find_value_below_header(
 
 @register_parser
 class AxisCreditCardParser(CreditCardStatementParser):
-    bank_name = "axis"
+    bank_name = Bank.AXIS
 
     def can_parse(self, ocr_result: OCRResult) -> bool:
         text = ocr_result.pages[0].text if ocr_result.pages else ocr_result.text
@@ -56,7 +57,7 @@ class AxisCreditCardParser(CreditCardStatementParser):
 
         return CreditCardStatementResult(
             card=CreditCardInfo(
-                bank_name="Axis Bank",
+                bank_name=Bank.AXIS,
                 card_number=card_number,
                 card_type=None,
                 holder_name=holder_name,

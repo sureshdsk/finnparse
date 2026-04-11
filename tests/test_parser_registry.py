@@ -1,8 +1,8 @@
 """Tests for parser registry and detection."""
 
 from finn_parse.models import OCRResult, PageResult
-from finn_parse.parsers import detect_parser, get_parser, register_parser
-from finn_parse.parsers.base import BankStatementParser
+from finn_parse.parsers.bank_statement import detect_parser, get_parser, register_parser
+from finn_parse.parsers.bank_statement.base import BankStatementParser
 
 import pytest
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 
 from finn_parse.models import (
+    Bank,
     CreditCardInfo,
     CreditCardStatementResult,
     CreditCardSummary,
@@ -20,7 +21,7 @@ def _parse_amount(s: str) -> float:
 
 @register_parser
 class ICICICreditCardParser(CreditCardStatementParser):
-    bank_name = "icici"
+    bank_name = Bank.ICICI
 
     def can_parse(self, ocr_result: OCRResult) -> bool:
         text = ocr_result.pages[0].text if ocr_result.pages else ocr_result.text
@@ -40,7 +41,7 @@ class ICICICreditCardParser(CreditCardStatementParser):
 
         return CreditCardStatementResult(
             card=CreditCardInfo(
-                bank_name="ICICI Bank",
+                bank_name=Bank.ICICI,
                 card_number=card_number,
                 card_type=card_type,
                 holder_name=holder_name,

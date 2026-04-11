@@ -1,7 +1,7 @@
 """Tests for IDFC FIRST Bank parser."""
 
 from finn_parse.models import OCRResult, PageResult
-from finn_parse.parsers.idfc import IDFCParser
+from finn_parse.parsers.bank_statement.idfc import IDFCParser
 
 
 class TestIDFCCanParse:
@@ -20,7 +20,7 @@ class TestIDFCCanParse:
 class TestIDFCParse:
     def test_account_info(self, idfc_ocr_result):
         result = IDFCParser().parse(idfc_ocr_result)
-        assert result.account.bank_name == "IDFC FIRST Bank"
+        assert result.account.bank_name == "idfc"
         assert result.account.customer_id == "1234567890"
         assert result.account.account_number == "9876543210"
         assert result.account.holder_name == "Mr. John Doe"

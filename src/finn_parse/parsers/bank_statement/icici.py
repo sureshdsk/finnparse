@@ -4,14 +4,15 @@ import re
 
 from finn_parse.models import (
     AccountInfo,
+    Bank,
     OCRResult,
     Period,
     StatementResult,
     StatementSummary,
     Transaction,
 )
-from finn_parse.parsers import register_parser
-from finn_parse.parsers.base import BankStatementParser
+from finn_parse.parsers.bank_statement import register_parser
+from finn_parse.parsers.bank_statement.base import BankStatementParser
 
 
 def _parse_amount(s: str) -> float:
@@ -20,7 +21,7 @@ def _parse_amount(s: str) -> float:
 
 @register_parser
 class ICICIParser(BankStatementParser):
-    bank_name = "icici"
+    bank_name = Bank.ICICI
 
     def can_parse(self, ocr_result: OCRResult) -> bool:
         first_page = ocr_result.pages[0].text if ocr_result.pages else ocr_result.text
@@ -63,7 +64,7 @@ class ICICIParser(BankStatementParser):
 
         return StatementResult(
             account=AccountInfo(
-                bank_name="ICICI Bank",
+                bank_name=Bank.ICICI,
                 customer_id=customer_id,
                 holder_name=customer_name,
                 account_number=account_no,

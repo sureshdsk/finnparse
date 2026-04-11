@@ -82,7 +82,7 @@ class TestAxisCreditCardParse:
         cls.result = AxisCreditCardParser().parse(ocr)
 
     def test_card_info(self):
-        assert self.result.card.bank_name == "Axis Bank"
+        assert self.result.card.bank_name == "axis"
         assert self.result.card.card_number == "533467******8858"
         assert self.result.card.holder_name == "SURESH KUMAR"
 

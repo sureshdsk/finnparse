@@ -2,11 +2,13 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 
-from finn_parse.models import OCRResult, StatementResult
+from finn_parse.models import Bank, OCRResult, StatementResult
 
 
 class BankStatementParser(ABC):
     """Base class for bank statement parsers."""
+
+    bank_name: Bank
 
     @abstractmethod
     def can_parse(self, ocr_result: OCRResult) -> bool:

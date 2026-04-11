@@ -65,7 +65,7 @@ def test_parse_statement_with_bank_param():
         mock_get.return_value = mock_provider
 
         result = parse_statement(file_path="dummy.pdf", provider="stub", bank="idfc")
-        assert result.account.bank_name == "IDFC FIRST Bank"
+        assert result.account.bank_name == "idfc"
         assert result.summary.total_transactions == 1
 
 
@@ -79,7 +79,7 @@ def test_parse_statement_auto_detect():
         mock_get.return_value = mock_provider
 
         result = parse_statement(file_path="dummy.pdf", provider="stub")
-        assert result.account.bank_name == "IDFC FIRST Bank"
+        assert result.account.bank_name == "idfc"
 
 
 def test_parse_statement_unknown_bank_raises():

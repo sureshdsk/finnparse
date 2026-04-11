@@ -1,7 +1,7 @@
 """Tests for ICICI Bank parser."""
 
 from finn_parse.models import OCRResult, PageResult
-from finn_parse.parsers.icici import ICICIParser
+from finn_parse.parsers.bank_statement.icici import ICICIParser
 
 
 class TestICICICanParse:
@@ -19,7 +19,7 @@ class TestICICICanParse:
 class TestICICIParse:
     def test_account_info(self, icici_ocr_result):
         result = ICICIParser().parse(icici_ocr_result)
-        assert result.account.bank_name == "ICICI Bank"
+        assert result.account.bank_name == "icici"
         assert result.account.customer_id == "CID9999"
         assert result.account.holder_name == "MR. JANE DOE"
         assert result.account.account_number == "1234567890"
